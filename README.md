@@ -37,5 +37,5 @@ See `.env.example`. Never commit `.env.local`.
 5. Plans, payment submissions and private admin review
 6. Usage controls, audit trail and integration health
 
-## Privacy
-Keep this GitHub repository private. Do not enable public deployment until the owner explicitly approves it.
+## Deployment
+The repository is public. GitHub Actions builds the static export and publishes it with GitHub Pages.
