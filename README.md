@@ -13,18 +13,15 @@ FlowBrief turns a client brief into a practical freelance project workflow.
 ## Current MVP limitations
 - No account system or cross-device sync.
 - Project data is stored in the browser where it was created. Clearing browser storage can erase it.
-- Workflow generation currently uses built-in rules and templates; it does not call an AI API.
-- Proposal, scope, timelines and budgets must be reviewed by the freelancer before being sent.
-- This version does not process payments or provide a hosted admin panel.
+- Workflow generation uses built-in rules and templates; it does not call an AI API.
+- Proposal, scope, estimates and budgets must be reviewed before being sent.
+- No payment processing or hosted admin panel yet.
 
-## Run locally
-1. Install Node.js 20.9+.
+## Local build
+1. Install Node.js 20+.
 2. Run `npm install`.
-3. Run `npm run dev`.
-4. Open http://localhost:3000.
+3. Run `npm run build`.
+4. Serve the `out` folder with any static web server.
 
 ## Deployment
-The repository uses GitHub Actions and GitHub Pages for a static export. The repository path is retained as `/PitchLens` for the Pages URL.
-
-## Production hosting
-Cloudflare Pages is connected to this repository on the `main` branch. Production builds use `npm run build` and publish the `out` directory.
+Cloudflare Pages is connected to this repository on the `main` branch. The build runs `npm run build` and publishes `out`.
