@@ -1,4 +1,4 @@
-name: Deploy PitchLens to GitHub Pages
+name: Deploy FlowBrief to GitHub Pages
 
 on:
   push:
