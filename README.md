@@ -1,41 +1,27 @@
-# PitchLens
+# FlowBrief
 
-PitchLens is a sponsorship intelligence workspace for creators, agencies and brand teams. It organizes sponsorship evidence, helps discover brand–creator relationships, and turns verified signals into actionable opportunities.
+FlowBrief turns a client brief into a practical freelance project workflow.
 
-## Current status
-This repository starts with the private application foundation and dashboard shell. Integrations are deliberately server-side and require environment variables. No API keys or payment credentials belong in source control.
+## What it does
+- Accepts a client's project brief, notes or requirements.
+- Creates a structured project summary and clarification questions.
+- Generates a step-by-step workflow for website, design, video, marketing, AI automation and general projects.
+- Produces deliverables, acceptance checks and a client handoff checklist.
+- Drafts a client-ready proposal and exports the complete project pack as a text file.
+- Saves projects in the current browser using local storage.
 
-## Stack
-- Next.js App Router + TypeScript
-- Tailwind CSS
-- Notion as the sponsorship evidence workspace
-- YouTube Data API + Apify for discovery (subject to provider terms and access)
-- Gemini for assisted evidence classification
-- Manual EasyPaisa payment review (not an automated payment gateway)
+## Current MVP limitations
+- No account system or cross-device sync.
+- Project data is stored in the browser where it was created. Clearing browser storage can erase it.
+- Workflow generation currently uses built-in rules and templates; it does not call an AI API.
+- Proposal, scope, timelines and budgets must be reviewed by the freelancer before being sent.
+- This version does not process payments or provide a hosted admin panel.
 
-## Local development
+## Run locally
 1. Install Node.js 20.9+.
 2. Run `npm install`.
-3. Copy `.env.example` to `.env.local` and fill only credentials you own.
-4. Run `npm run dev` and open http://localhost:3000.
-
-## Environment variables
-See `.env.example`. Never commit `.env.local`.
-
-## Security notes
-- The dashboard shell is not yet a production authentication system.
-- Do not enter real payment details until secure authentication, protected file storage, server-side authorization, and audit logging are implemented and tested.
-- The admin area must be protected by real server-side authorization; hiding a link is not access control.
-- Notion is for sponsorship evidence, not passwords, session tokens, or public payment-proof storage.
-- Respect YouTube, Instagram, Apify actor, Meta and Notion terms, rate limits, and privacy rules.
-
-## Planned modules
-1. Brand and creator discovery
-2. Evidence review with source URL, excerpt, signal and confidence
-3. Repeat sponsorship pairs and 30/60/90-day activity
-4. Creator-to-brand matching and opportunity briefs
-5. Plans, payment submissions and private admin review
-6. Usage controls, audit trail and integration health
+3. Run `npm run dev`.
+4. Open http://localhost:3000.
 
 ## Deployment
-The repository is public. GitHub Actions builds the static export and publishes it with GitHub Pages.
+The repository uses GitHub Actions and GitHub Pages for a static export. The repository path is retained as `/PitchLens` for the Pages URL.
