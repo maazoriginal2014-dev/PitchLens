@@ -25,3 +25,6 @@ FlowBrief turns a client brief into a practical freelance project workflow.
 
 ## Deployment
 The repository uses GitHub Actions and GitHub Pages for a static export. The repository path is retained as `/PitchLens` for the Pages URL.
+
+## Production hosting
+Cloudflare Pages is connected to this repository on the `main` branch. Production builds use `npm run build` and publish the `out` directory.
