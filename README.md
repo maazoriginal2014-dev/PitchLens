@@ -1,21 +1,18 @@
-# FlowBrief
+# SalesKit Studio
 
-FlowBrief turns a client brief into a practical freelance project workflow.
+A responsive portfolio website for an AI-native sales-material agency serving Pakistani manufacturers, wholesalers, distributors and product businesses.
 
-## What it does
-- Accepts a client's project brief, notes or requirements.
-- Creates a structured project summary and clarification questions.
-- Generates a step-by-step workflow for website, design, video, marketing, AI automation and general projects.
-- Produces deliverables, acceptance checks and a client handoff checklist.
-- Drafts a client-ready proposal and exports the complete project pack as a text file.
-- Saves projects in the current browser using local storage.
+## Services shown
+- Product catalogs
+- Company profiles
+- Product specification sheets
+- Quotation and price-list templates
 
-## Current MVP limitations
-- No account system or cross-device sync.
-- Project data is stored in the browser where it was created. Clearing browser storage can erase it.
-- Workflow generation uses built-in rules and templates; it does not call an AI API.
-- Proposal, scope, estimates and budgets must be reviewed before being sent.
-- No payment processing or hosted admin panel yet.
+## Project notes
+- Portfolio visuals are demonstration concepts, not commissioned client work.
+- The enquiry form prepares and copies a project brief in the visitor's browser. It does not send or store submissions on a server.
+- Add the agency phone number to `CONTACT_PHONE` in `public/app.js` before launch to enable the click-to-call link.
+- Confirm the agency name, phone number and final service pricing before promoting the site.
 
 ## Local build
 1. Install Node.js 20+.
@@ -24,4 +21,4 @@ FlowBrief turns a client brief into a practical freelance project workflow.
 4. Serve the `out` folder with any static web server.
 
 ## Deployment
-Cloudflare Pages is connected to this repository on the `main` branch. The build runs `npm run build` and publishes `out`.
+Cloudflare Pages is connected to this repository's `main` branch. The build command is `npm run build` and the output directory is `out`.
