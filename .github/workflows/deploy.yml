@@ -1,4 +1,4 @@
-name: Deploy FlowBrief to GitHub Pages
+name: Deploy SalesKit Studio to GitHub Pages
 
 on:
   push:
