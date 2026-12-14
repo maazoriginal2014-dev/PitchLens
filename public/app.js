@@ -1,31 +1,58 @@
-const $=s=>document.querySelector(s);
-const kinds={
- website:{label:"Website / landing page",steps:["Review goals, audience and reference websites","Confirm sitemap, page sections and content responsibilities","Create wireframe and visual direction","Build responsive desktop and mobile layouts","Connect agreed forms, links and integrations","Run mobile, browser and content QA","Collect consolidated feedback and apply revisions","Prepare launch and handoff"],deliverables:["Approved page structure","Responsive website or landing page","Working forms and links if included","Source files and asset folder","Launch notes"],acceptance:["Agreed pages and sections are present","Layout works on mobile and desktop","Forms and links work as agreed","No critical issues remain"]},
- design:{label:"Graphic / brand design",steps:["Confirm audience, message, dimensions and channels","Collect brand assets and visual references","Prepare creative direction and first concept","Collect consolidated feedback","Apply agreed revisions","Export final sizes and formats","Package editable files and usage notes"],deliverables:["Approved creative direction","Final exports in agreed formats","Editable source file if included","Organised asset folder"],acceptance:["Correct dimensions and formats","Spelling and brand details verified","Final exports match approved concept"]},
- video:{label:"Video editing",steps:["Confirm platform, aspect ratio, duration and references","Review footage and select usable clips","Build rough cut and story flow","Add captions, graphics, sound and transitions","Share review cut with timecoded feedback request","Apply agreed revisions","Export final versions and package project files"],deliverables:["Final edited video","Platform-specific exports if agreed","Caption file if agreed","Thumbnail or cover if included","Project files if included"],acceptance:["Correct duration, aspect ratio and resolution","Captions and names checked","Audio and transitions reviewed","Final export plays correctly"]},
- marketing:{label:"Marketing / social media",steps:["Confirm campaign goal, audience, offer and channels","Review brand voice and existing content","Define content pillars and campaign angle","Prepare calendar, copy and creative direction","Share campaign draft for approval","Schedule or hand over approved assets","Review results and recommend next steps"],deliverables:["Campaign plan and key messages","Content calendar","Approved copy and creative assets","Publishing checklist","Performance summary if included"],acceptance:["Content matches agreed audience and objective","Dates, offers and calls to action are accurate","Assets meet platform specifications"]},
- automation:{label:"AI / automation project",steps:["Map current process and desired outcome","List apps, access requirements and data involved","Define trigger, actions, exceptions and failure paths","Build the first working automation","Test normal, edge and failure cases","Document ownership, alerts and recovery","Hand over operating instructions"],deliverables:["Process map","Working automation","Test checklist and results","Operating guide","Known limitations and recovery notes"],acceptance:["Trigger and actions work as agreed","Errors and duplicate events are handled","Required permissions are documented","Client can operate the solution"]},
- general:{label:"General freelance project",steps:["Clarify outcome, audience and constraints","Break the request into deliverables","Confirm scope, exclusions and approval owner","Prepare the first working draft","Share progress and collect consolidated feedback","Complete approved revisions","Run final quality check","Deliver files, links and handoff instructions"],deliverables:["Agreed project output","Final files and links","Revision summary","Handoff instructions"],acceptance:["All agreed deliverables are present","Requirements and exclusions are checked","Final files open and work correctly"]}
-};
-let projects=[];let active=null;let tab="Overview";let checks={};
-try{projects=JSON.parse(localStorage.getItem("flowbrief-projects")||"[]")}catch{projects=[]}
-function save(){localStorage.setItem("flowbrief-projects",JSON.stringify(projects))}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function toast(s){const el=$("#toast");el.textContent=s;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
-function nav(t){tab=t;render()}
-function buildOutput(f){const k=kinds[f.kind]||kinds.general;const words=f.brief.trim().split(/\s+/).filter(Boolean).length;const summary="Prepare "+k.label.toLowerCase()+" for "+(f.client||"the client")+(f.deadline?" by "+f.deadline:"")+". The supplied brief contains "+words+" words. Confirm the assumptions and questions below before committing to scope or timing.";const questions=["Who gives final approval?","What is explicitly out of scope?","How many revision rounds are included?","Who supplies content, assets and access?"];if(/seo|search engine/i.test(f.brief))questions.push("Are keyword research, metadata and technical SEO included?");if(/shop|checkout|payment|ecommerce/i.test(f.brief))questions.push("Which checkout, payment and shipping rules are required?");if(/reel|short|tiktok|instagram/i.test(f.brief))questions.push("Which platform specs, safe zones and caption style should be followed?");const proposal=["PROJECT PROPOSAL","","Client: "+(f.client||"Client name"),"Project: "+f.name,"Type: "+k.label,"Deadline: "+(f.deadline||"To be agreed"),"Budget: "+(f.budget||"To be agreed"),"","UNDERSTANDING",summary,"","WORK PLAN",...k.steps.map((s,i)=>(i+1)+". "+s),"","DELIVERABLES",...k.deliverables.map(x=>"• "+x),"","ASSUMPTIONS","• Work starts after scope, access and required assets are confirmed.","• Feedback should be consolidated by one decision-maker.","• Out-of-scope requests will be estimated separately.","","Please confirm scope, timeline, budget and revision allowance before work begins."].join("\n");return{summary,questions,steps:k.steps,deliverables:k.deliverables,acceptance:k.acceptance,handoff:["Place final exports and editable files in clearly named folders","Include links and safe handover instructions; never send passwords in plain text","Summarise completed work and known limitations","List remaining client actions","Request written delivery acceptance"],proposal}}
-function stat(label,value){return '<div class="stat"><div class="stat-label">'+label+'</div><div class="stat-value">'+value+'</div></div>'}
-function projectRow(p){return '<div class="project-row"><div class="file-icon">▤</div><button class="project-open" data-open="'+p.id+'"><b>'+esc(p.name)+'</b><small>'+esc(p.client||"No client")+' · '+esc((kinds[p.kind]||kinds.general).label)+' · '+new Date(p.createdAt).toLocaleDateString()+'</small></button><button class="icon-btn" data-open="'+p.id+'">→</button></div>'}
-function overview(){return '<div class="hero"><div><span class="eyebrow">✦ &nbsp; CLIENT BRIEF → DELIVERY PLAN</span><h1>Stop rebuilding the same workflow.</h1><p>Turn a client’s scattered request into a structured scope, project steps, proposal and handoff checklist — in one pass.</p></div><button class="btn" data-nav="New workflow">＋ &nbsp; Create workflow</button></div><div class="stats">'+stat("Saved projects",projects.length)+stat("Workflow types","5 + general")+stat("Setup time","A few minutes")+'</div><div class="dashboard-grid"><section class="panel"><div class="panel-head"><div><h2>Recent projects</h2><div class="sub">Continue where you left off</div></div><button class="text-link" data-nav="Saved projects">View all →</button></div>'+(projects.length?projects.slice(0,5).map(projectRow).join(""):'<div class="empty"><div class="empty-icon">▤</div><b>Your workspace is empty</b><p>Create your first client workflow.</p><button class="btn" data-nav="New workflow">Build first workflow</button></div>')+'</section><section class="panel"><h2>One workflow. Five work types.</h2><div class="sub">For independent freelancers and small teams.</div><div class="type-grid">'+Object.keys(kinds).map(k=>'<div class="type-tile"><b>'+kinds[k].label+'</b><small>'+kinds[k].steps.length+' guided steps</small></div>').join("")+'</div><div class="note">Review scope, estimates and client commitments before sending. FlowBrief creates a structured first draft — you stay in control.</div></section></div>'}
-function formPage(){return '<div class="form-wrap"><button class="back" data-nav="Overview">← Back to overview</button><section class="form-card"><h1>Start with the client brief.</h1><p>Add what you already know. FlowBrief will organise the next steps.</p><form id="new-form"><div class="form-grid"><div class="field"><label>Project name</label><input name="name" required placeholder="e.g. Ecommerce website redesign"></div><div class="field"><label>Client / business</label><input name="client" placeholder="e.g. Acme Studio"></div><div class="field"><label>Work type</label><select name="kind">'+Object.keys(kinds).map(k=>'<option value="'+k+'">'+kinds[k].label+'</option>').join("")+'</select></div><div class="field"><label>Target deadline</label><input name="deadline" type="date"></div><div class="field"><label>Budget / quote (optional)</label><input name="budget" placeholder="e.g. PKR 45,000"></div></div><div class="field full"><label>Client brief / requirements</label><textarea name="brief" required placeholder="Paste the client’s WhatsApp message, email, notes or requirements here..."></textarea><div class="hint">Remove passwords, API keys and sensitive personal data before pasting.</div></div><div class="form-footer"><small>Creates scope, questions, steps, proposal and checklists.</small><button class="btn" type="submit">✦ &nbsp; Build my workflow</button></div></form></section></div>'}
-function savedPage(){const q=$("#search")?.value?.toLowerCase()||"";const list=projects.filter(p=>(p.name+" "+p.client+" "+p.kind).toLowerCase().includes(q));return '<div class="hero"><div><h1>Saved projects</h1><p>Your workflows saved in this browser.</p></div><button class="btn" data-nav="New workflow">＋ &nbsp; New workflow</button></div><div class="searchbar"><span>⌕</span><input id="search" class="search-input" placeholder="Search projects or clients..." value="'+esc(q)+'"></div><section class="panel">'+(list.length?list.map(p=>projectRow(p)+'<button class="icon-btn" data-delete="'+p.id+'" title="Delete project">⌫</button>').join(""):'<div class="empty"><b>No matching projects</b><p>Create a workflow to get started.</p></div>')+'</section>'}
-function checklist(items,key){return items.map((x,i)=>'<label class="check"><input type="checkbox" data-check="'+key+i+'" '+(checks[key+i]?"checked":"")+'><span>'+esc(x)+'</span></label>').join("")}
-function panel(title,sub,icon,body){return '<section class="panel"><div class="section-title"><div class="section-icon">'+icon+'</div><div><b>'+title+'</b><small>'+sub+'</small></div></div>'+body+'</section>'}
-function workspace(){if(!active)return savedPage();const o=active.output;return '<div class="workspace-top"><div><button class="back" data-nav="Saved projects">← Saved projects</button><h1>'+esc(active.name)+'</h1><p>'+esc(active.client||"Client not set")+' · '+esc(kinds[active.kind].label)+'</p></div><button class="btn" data-download="'+active.id+'">⇩ &nbsp; Export project pack</button></div><section class="workspace-card"><div class="section-label">PROJECT UNDERSTANDING</div><div class="summary">'+esc(o.summary)+'</div></section><div class="workspace-grid">'+panel("Workflow steps","From kickoff to delivery","☷",o.steps.map((s,i)=>'<div class="step"><span class="step-num">'+(i+1)+'</span><p>'+esc(s)+'</p></div>').join(""))+panel("Questions to confirm","Resolve before promising scope or timing","?",o.questions.map(q=>'<div class="question">'+esc(q)+'</div>').join(""))+panel("Deliverables & acceptance","Check before marking the job complete","✓",checklist([...o.deliverables,...o.acceptance],active.id+"a"))+panel("Client handoff checklist","Make delivery clear","▤",checklist(o.handoff,active.id+"h"))+'</div><section class="panel" style="margin-top:16px"><div class="panel-head"><div><h2>Client-ready proposal</h2><div class="sub">Review terms before sending.</div></div><button class="btn secondary" data-copy="'+active.id+'">Copy proposal</button></div><pre class="proposal">'+esc(o.proposal)+'</pre></section>'}
-function render(){const el=$("#content");$("#current-tab").textContent=tab;$("#top-title").textContent=active&&tab==="Workspace"?active.name:"Freelancer workflow workspace";document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.nav===tab));el.innerHTML=tab==="Overview"?overview():tab==="New workflow"?formPage():tab==="Saved projects"?savedPage():workspace()}
-function download(p){const o=p.output;const lines=[p.name,"Client: "+p.client,"",o.summary,"","QUESTIONS",...o.questions.map(x=>"• "+x),"","WORKFLOW",...o.steps.map((x,i)=>(i+1)+". "+x),"","DELIVERABLES",...o.deliverables.map(x=>"• "+x),"","ACCEPTANCE",...o.acceptance.map(x=>"[ ] "+x),"","HANDOFF",...o.handoff.map(x=>"[ ] "+x),"",o.proposal];const blob=new Blob([lines.join("\n")],{type:"text/plain"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".txt";a.click();URL.revokeObjectURL(url);toast("Project pack downloaded.")}
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.nav){nav(b.dataset.nav);return}if(b.dataset.open){active=projects.find(p=>p.id===b.dataset.open)||null;tab="Workspace";render();return}if(b.dataset.delete){projects=projects.filter(p=>p.id!==b.dataset.delete);save();render();toast("Project deleted.");return}if(b.dataset.download){const p=projects.find(x=>x.id===b.dataset.download);if(p)download(p);return}if(b.dataset.copy){const p=projects.find(x=>x.id===b.dataset.copy);if(p)navigator.clipboard.writeText(p.output.proposal).then(()=>toast("Proposal copied.")).catch(()=>toast("Clipboard unavailable."));return}});
-document.addEventListener("submit",e=>{if(e.target.id!=="new-form")return;e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());if(!String(f.name).trim()||!String(f.brief).trim())return;const p={...f,id:crypto.randomUUID(),createdAt:new Date().toISOString()};p.output=buildOutput(p);projects.unshift(p);save();active=p;tab="Workspace";render();toast("Workflow created and saved on this device.")});
-document.addEventListener("input",e=>{if(e.target.id==="search"){const pos=e.target.selectionStart;render();const next=$("#search");next.focus();next.setSelectionRange(pos,pos)}});
-document.addEventListener("change",e=>{if(e.target.dataset.check){checks[e.target.dataset.check]=e.target.checked}});
-render();
+const CONTACT_PHONE = ""; // Add the agency phone number in international format, e.g. +923001234567.
+const $ = (selector) => document.querySelector(selector);
+const menu = $("#main-nav");
+const menuToggle = $("#menu-toggle");
+menuToggle.addEventListener("click", () => {
+  const open = menu.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.textContent = open ? "×" : "☰";
+});
+menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+  menu.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.textContent = "☰";
+}));
+$("#year").textContent = new Date().getFullYear();
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  const copied = document.execCommand("copy");
+  area.remove();
+  return copied ? Promise.resolve() : Promise.reject(new Error("Copy unavailable"));
+}
+$("#project-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const data = new FormData(event.currentTarget);
+  const brief = [
+    "SALESKIT STUDIO — PROJECT ENQUIRY",
+    "Business: " + data.get("business"),
+    "Business type: " + data.get("businessType"),
+    "Required material: " + data.get("deliverable"),
+    "Products: " + data.get("products"),
+    "Additional details: " + (data.get("details") || "Not provided")
+  ].join("\n");
+  const status = $("#form-status");
+  try {
+    await copyText(brief);
+    status.textContent = CONTACT_PHONE
+      ? "Your project brief is copied. You can now call us to discuss it."
+      : "Your project brief is copied. This demo form does not send submissions yet; add the agency phone number to enable a call button.";
+    if (CONTACT_PHONE) {
+      const call = document.createElement("a");
+      call.className = "call-inline";
+      call.href = "tel:" + CONTACT_PHONE;
+      call.textContent = "Call SalesKit Studio";
+      call.style.cssText = "display:inline-flex;margin-top:10px;color:#385d27;font-size:11px;font-weight:800";
+      status.appendChild(document.createElement("br"));
+      status.appendChild(call);
+    }
+  } catch {
+    status.textContent = "Copy was unavailable in this browser. Please try again or contact us by phone.";
+  }
+});
