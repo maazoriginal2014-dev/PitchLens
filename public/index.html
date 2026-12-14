@@ -1,25 +1,172 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f7fb">
-<title>FlowBrief — From Client Brief to Delivery</title>
-<meta name="description" content="Turn messy client requests into a clear project scope, work plan, proposal and handoff checklist.">
-<link rel="stylesheet" href="./styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d1a">
+  <title>SalesKit Studio — Sales materials for Pakistani businesses</title>
+  <meta name="description" content="Professional product catalogs, company profiles, specification sheets and quotation templates for Pakistani manufacturers, wholesalers and product businesses.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<div class="app-shell">
-<aside class="sidebar">
-  <a class="brand" href="#" data-nav="Overview"><span class="brand-mark">✦</span><span><b>FlowBrief</b><small>BRIEF TO DELIVERY</small></span></a>
-  <div class="nav-label">WORKSPACE</div>
-  <nav><button class="nav-btn active" data-nav="Overview"><span>▦</span> Overview</button><button class="nav-btn" data-nav="New workflow"><span>＋</span> New workflow</button><button class="nav-btn" data-nav="Saved projects"><span>▤</span> Saved projects</button></nav>
-  <div class="sidebar-bottom"><div class="mini-icon">✦</div><b>One brief. One plan.</b><p>Turn scattered client requirements into a scope, workflow and delivery checklist.</p><small>Your projects stay in this browser.</small></div>
-</aside>
-<main class="main">
-<header class="topbar"><div><div class="crumb">FlowBrief <span>/</span> <b id="current-tab">Overview</b></div><div class="top-title" id="top-title">Freelancer workflow workspace</div></div><div class="top-right"><span class="local-pill"><i></i> Local workspace ready</span><div class="avatar">FB</div></div></header>
-<div class="content" id="content"></div>
-</main>
-</div>
-<div class="toast" id="toast"></div>
-<script src="./app.js"></script>
-</body></html>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="SalesKit Studio home">
+      <span class="brand-mark">S<span>+</span></span>
+      <span class="brand-name">saleskit<span>studio</span></span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="main-nav">
+      <a href="#services">What we make</a>
+      <a href="#work">Sample work</a>
+      <a href="#process">Our process</a>
+      <a href="#faq">FAQs</a>
+      <a class="nav-cta" href="#contact">Request a project <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> SALES MATERIALS FOR PAKISTANI BUSINESSES</div>
+        <h1>Make your products <em>easier to sell.</em></h1>
+        <p class="hero-lede">We turn product details, price lists and business information into professional sales materials your customers can actually use.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#contact">Plan a project <span>↗</span></a>
+          <a class="text-action" href="#work">Explore sample work <span>↓</span></a>
+        </div>
+        <div class="hero-note"><span class="check-dot">✓</span> Built for manufacturers, wholesalers and product suppliers across Pakistan.</div>
+      </div>
+      <div class="hero-art" aria-label="Preview of a product catalog design">
+        <div class="art-glow"></div>
+        <div class="floating-tag tag-top"><span class="tag-icon">↗</span> READY TO SHARE <b>PDF + print</b></div>
+        <div class="catalog-sheet">
+          <div class="sheet-top"><span>PRODUCT COLLECTION / 2026</span><span>01 — 08</span></div>
+          <div class="sheet-title">Everyday<br><i>essentials.</i></div>
+          <div class="sheet-intro">A considered collection for modern spaces.</div>
+          <div class="product-visuals">
+            <div class="product-visual vase"><div class="vase-shape"></div><small>01 / CERAMIC</small></div>
+            <div class="product-visual lamp"><div class="lamp-shape"><i></i></div><small>02 / LIGHTING</small></div>
+            <div class="product-visual chair"><div class="chair-shape"><i></i></div><small>03 / FURNITURE</small></div>
+          </div>
+          <div class="sheet-footer"><b>YOUR BRAND HERE</b><span>PRODUCT CATALOGUE</span></div>
+        </div>
+        <div class="floating-tag tag-bottom"><span class="mini-check">✓</span><span><b>One clear sales story</b><small>Products • details • contact</small></span></div>
+      </div>
+    </section>
+
+    <section class="proof-strip">
+      <div class="section-wrap proof-inner">
+        <span>MADE FOR BUSINESSES THAT SELL</span>
+        <b>Manufacturers</b><i></i><b>Wholesalers</b><i></i><b>Distributors</b><i></i><b>Product brands</b>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block" id="services">
+      <div class="section-heading">
+        <div><div class="eyebrow eyebrow-light">WHAT WE MAKE</div><h2>Give buyers the details<br>they need to say yes.</h2></div>
+        <p>Good sales material makes your business easier to understand, compare and trust. We organise the information you already have and present it with clarity.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card service-feature">
+          <div class="service-number">01 / MOST REQUESTED</div><div class="service-icon">▤</div>
+          <h3>Product catalogs</h3><p>Organised product pages with images, variants, specifications and clear contact details.</p>
+          <span class="service-foot">Digital PDF · Print-ready layouts</span>
+        </article>
+        <article class="service-card">
+          <div class="service-number">02</div><div class="service-icon icon-profile">▧</div>
+          <h3>Company profiles</h3><p>A polished introduction to your business, capabilities, products and operations.</p>
+          <span class="service-foot">Company overview · Capability profile</span>
+        </article>
+        <article class="service-card">
+          <div class="service-number">03</div><div class="service-icon icon-spec">⌗</div>
+          <h3>Specification sheets</h3><p>Clear technical details, sizes, materials and product options in a buyer-friendly format.</p>
+          <span class="service-foot">Product data · Technical sheets</span>
+        </article>
+        <article class="service-card">
+          <div class="service-number">04</div><div class="service-icon icon-quote">＂</div>
+          <h3>Quotation & price templates</h3><p>Consistent quotation documents and price lists that make follow-ups more professional.</p>
+          <span class="service-foot">Quotation template · Price list</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="work-section" id="work">
+      <div class="section-wrap section-block">
+        <div class="section-heading">
+          <div><div class="eyebrow eyebrow-light">SAMPLE WORK</div><h2>See how the details<br>come together.</h2></div>
+          <p>These are demonstration concepts showing the kind of work we can create. They are not presented as commissioned client projects.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-card">
+            <div class="work-preview preview-catalog">
+              <div class="mock-page catalog-mock"><div class="mock-kicker">NORTH / HOME COLLECTION</div><div class="mock-head">Objects for<br><i>everyday living.</i></div><div class="mock-objects"><span class="obj-vase"></span><span class="obj-bowl"></span><span class="obj-lamp"></span></div><div class="mock-lines"><i></i><i></i><i></i></div><div class="mock-bottom">PRODUCT CATALOGUE · CONCEPT</div></div>
+              <div class="mock-page catalog-back"><div class="back-label">COLLECTION<br>OVERVIEW</div><div class="back-grid"><i></i><i></i><i></i><i></i></div><small>01 — 08</small></div>
+            </div>
+            <div class="work-caption"><div><span>DEMO CONCEPT 01</span><h3>Wholesale product catalog</h3></div><b>PDF</b></div>
+          </article>
+          <article class="work-card">
+            <div class="work-preview preview-spec">
+              <div class="spec-page"><div class="spec-brand">FORM / INDUSTRIAL</div><div class="spec-label">PRODUCT DATA SHEET / 014</div><h3>Precision<br>components.</h3><div class="spec-object"><div class="gear gear-one"></div><div class="gear gear-two"></div><div class="gear gear-three"></div></div><div class="spec-data"><span>MODEL <b>PX-014</b></span><span>MATERIAL <b>ALLOY STEEL</b></span><span>FINISH <b>MATTE</b></span></div><div class="spec-line"></div><small>TECHNICAL SHEET · CONCEPT</small></div>
+            </div>
+            <div class="work-caption"><div><span>DEMO CONCEPT 02</span><h3>Industrial specification sheet</h3></div><b>PDF</b></div>
+          </article>
+          <article class="work-card">
+            <div class="work-preview preview-profile">
+              <div class="profile-page"><div class="profile-top">YOUR COMPANY / PROFILE</div><div class="profile-photo"><div class="factory-roof"></div><div class="factory-building"></div><div class="factory-window"></div></div><div class="profile-title">Built on<br><i>capability.</i></div><div class="profile-copy">A clear introduction to what you make, how you work and who you serve.</div><div class="profile-footer">COMPANY PROFILE · CONCEPT</div></div>
+            </div>
+            <div class="work-caption"><div><span>DEMO CONCEPT 03</span><h3>Manufacturer company profile</h3></div><b>PDF</b></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block process-section" id="process">
+      <div class="section-heading">
+        <div><div class="eyebrow eyebrow-light">HOW IT WORKS</div><h2>From scattered info<br>to a sales-ready file.</h2></div>
+        <p>You provide the product information and feedback. We handle the structure, design and final files.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-step"><span>01</span><div class="process-line"></div><h3>Share your materials</h3><p>Send product photos, names, prices, specifications and any existing documents.</p></div>
+        <div class="process-step"><span>02</span><div class="process-line"></div><h3>We organise the story</h3><p>We structure the information into a clear page plan and visual direction.</p></div>
+        <div class="process-step"><span>03</span><div class="process-line"></div><h3>Review the draft</h3><p>You check the details and send one consolidated list of changes.</p></div>
+        <div class="process-step"><span>04</span><div class="process-line"></div><h3>Receive final files</h3><p>Get the agreed digital files, ready to share with buyers or send to print.</p></div>
+      </div>
+    </section>
+
+    <section class="offer-band">
+      <div class="section-wrap offer-inner"><div><span class="offer-kicker">START WITH ONE USEFUL ASSET</span><h2>Need a catalog buyers<br>can understand quickly?</h2><p>Tell us what you sell and what information you have. We'll suggest the right format and scope before quoting.</p></div><a class="button button-light" href="#contact">Discuss your catalog <span>↗</span></a></div>
+    </section>
+
+    <section class="section-wrap section-block faq-section" id="faq">
+      <div class="section-heading"><div><div class="eyebrow eyebrow-light">GOOD TO KNOW</div><h2>Questions, answered.</h2></div><p>A few details before we start working together.</p></div>
+      <div class="faq-list">
+        <details><summary>Do I need professional product photos?</summary><p>No. Share the clearest photos you have. We'll review them first and tell you if any images need replacing or improving. We won't invent product features or specifications.</p></details>
+        <details><summary>Can you work with a simple Excel price list?</summary><p>Yes. A spreadsheet, PDF, Word document or organised set of notes can be a starting point. We'll confirm what is missing before design begins.</p></details>
+        <details><summary>Will I receive a print-ready file?</summary><p>We can prepare digital PDFs and print-ready exports when requested. Print specifications and editable source files are agreed in the project scope.</p></details>
+        <details><summary>How much does a project cost?</summary><p>Pricing depends on the number of products, pages, complexity and required formats. We confirm the scope and quote before starting.</p></details>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="section-wrap contact-grid">
+        <div><div class="eyebrow eyebrow-dark">LET'S MAKE YOUR SALES MATERIAL</div><h2>Tell us what<br>you need to sell.</h2><p>Share a few details. We'll prepare a clear project brief you can use when speaking with us.</p><div class="contact-note"><span>✳</span> No long pitch. Just the information needed to scope your project.</div></div>
+        <form class="contact-form" id="project-form">
+          <div class="form-title">Project enquiry <span>01 / 01</span></div>
+          <label for="business">Business name</label><input id="business" name="business" placeholder="e.g. ABC Traders" required>
+          <div class="form-row"><div><label for="business-type">Business type</label><select id="business-type" name="businessType"><option>Manufacturer</option><option>Wholesaler / distributor</option><option>Product brand</option><option>Other business</option></select></div><div><label for="deliverable">What do you need?</label><select id="deliverable" name="deliverable"><option>Product catalog</option><option>Company profile</option><option>Specification sheets</option><option>Quotation / price list</option><option>Sales starter kit</option></select></div></div>
+          <label for="products">What do you sell?</label><input id="products" name="products" placeholder="e.g. garments, tools, home products" required>
+          <label for="details">Anything else we should know? <span class="optional">(optional)</span></label><textarea id="details" name="details" rows="3" placeholder="Approx. product count, existing files, deadline..."></textarea>
+          <button class="button button-dark form-submit" type="submit">Prepare my project brief <span>↗</span></button>
+          <p class="form-status" id="form-status" aria-live="polite">This form prepares a brief on your device. It does not send your information to a server.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">S<span>+</span></span><span class="brand-name">saleskit<span>studio</span></span></a><p>Clearer sales materials for businesses across Pakistan.</p><span>© <span id="year"></span> SalesKit Studio</span></div></footer>
+  <script src="./app.js"></script>
+</body>
+</html>
